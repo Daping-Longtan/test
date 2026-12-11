@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(架構中)大平里 里民服務網</title>
+<!--
+  正在架構中喔!架構中的字還沒拿掉喔!
+
+  ★ 檔案分工（改哪裡，看這裡）★
+  - 更新公告、活動、垃圾車時間 → 改 data.js
+  - 改選單的分類與項目         → 改 nav.js
+  - 改顏色、字體大小           → 改 style.css
+  - 里長、志工隊、緊急電話等固定內容 → 直接改下面的 HTML（搜尋「【修改】」）
+-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🏡 (架構中)龍潭區 大平里</h1>
+  <p>歡迎來到里民服務網，有事找里辦公室，大家一起把家園照顧好！</p>
+</header>
+
+<!-- 分層選單：內容由 nav.js 產生 -->
+<div class="topnav" id="topnav" role="navigation" aria-label="主選單"></div>
+
+<main>
+
+  <!-- ========== 最新公告（內容在 data.js） ========== -->
+  <section id="news">
+    <h2>📢 最新公告</h2>
+    <div id="news-list">載入中…</div>
+  </section>
+
+  <!-- ========== 活動行事曆（內容在 data.js） ========== -->
+  <section id="events">
+    <h2>📅 社區活動行事曆</h2>
+    <table>
+      <thead>
+        <tr><th>日期</th><th>活動</th><th>地點</th></tr>
+      </thead>
+      <tbody id="events-body">
+        <tr><td colspan="3">載入中…</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========== 垃圾車時間（內容在 data.js） ========== -->
+  <section id="trash">
+    <h2>🚛 垃圾車與資源回收</h2>
+    <p id="trash-days"></p>
+    <table>
+      <thead>
+        <tr><th>停靠點</th><th>時間</th></tr>
+      </thead>
+      <tbody id="trash-body">
+        <tr><td colspan="2">載入中…</td></tr>
+      </tbody>
+    </table>
+    <a class="btn orange" href="https://route.tyoem.gov.tw/#" target="_blank" rel="noopener">💚 即時清運資訊 點我搜尋「日班社區線」</a>
+  </section>
+
+  <!-- ========== 大平公車資訊（連到子分頁） ========== -->
+  <section id="transport">
+    <h2>🚌 大平公車資訊</h2>
+    <p>大平有哪些公車站牌？怎麼走？點我查詢</p>
+    <a class="btn" href="transport.html">看公車資訊 →</a>
+  </section>
+
+  <!-- ========== 里長簡介 ========== -->
+  <section id="chief">
+    <h2>👤 里長與里辦公室</h2>
+    <div class="chief">
+      <div class="avatar">🙂</div>
+      <div>
+        <!-- 【修改】姓名、簡介 -->
+        <strong style="font-size:1.3rem;">○○○ 里長</strong><br>
+        服務里民，用心經營社區。有任何問題，歡迎隨時聯絡里辦公室！
+      </div>
+    </div>
+    <p>
+      <!-- 【修改】地址、電話、服務時間 -->
+      🏢 <strong>地址：</strong>○○區○○路○○號<br>
+      📞 <strong>電話：</strong><a href="tel:0200000000">(02) 0000-0000</a><br>
+      🕘 <strong>服務時間：</strong>週一至週五 9:00–17:00（範例）
+    </p>
+    <a class="btn" href="tel:0200000000">📞 撥打里辦公室</a>
+    <a class="btn orange" href="https://www.google.com/maps/search/?api=1&query=○○區○○路○○號" target="_blank" rel="noopener">📍 看地圖</a>
+  </section>
+
+  <!-- ========== 志工隊（連到子分頁） ========== -->
+  <section id="volunteers">
+    <h2>🤝 里的志工隊</h2>
+    <p>祥和志工、環保志工、巡守隊，認識守護我們社區的夥伴們。</p>
+    <a class="btn" href="volunteers.html">看志工隊介紹 →</a>
+  </section>
+
+  <!-- ========== 在地好餐廳（連到子分頁） ========== -->
+  <section id="restaurants">
+    <h2>🍜 在地好餐廳</h2>
+    <p>活魚餐廳、客家菜餐廳，認識在地的好餐廳。</p>
+    <a class="btn" href="restaurants.html">看在地好餐廳 →</a>
+  </section>
+
+  <!-- ========== 學習與關懷（連到子分頁） ========== -->
+  <section id="activities">
+    <h2>🎶 學習與關懷</h2>
+    <p>歌唱班、舞蹈班、社區關懷據點，一起來參加！</p>
+    <a class="btn" href="activities.html">看課程與據點 →</a>
+  </section>
+
+  <!-- ========== 緊急電話 ========== -->
+  <section id="emergency">
+    <h2>🚨 緊急聯絡電話</h2>
+    <p>手機點一下按鈕就能直接撥打。</p>
+    <div class="emergency">
+      <a href="tel:110">警察報案<small>110</small></a>
+      <a href="tel:119">火警／救護車<small>119</small></a>
+      <a href="tel:165" class="green">防詐騙諮詢<small>165</small></a>
+      <a href="tel:113" class="green">婦幼保護專線<small>113</small></a>
+      <a href="tel:1999" class="green">市民服務專線<small>1999（部分縣市適用）</small></a>
+      <a href="tel:034793070" class="green">區公所<small>03-4793070</small></a>
+    </div>
+  </section>
+
+  <!-- ========== 意見回報 ========== -->
+  <section id="feedback">
+    <h2>💬 里民意見與問題回報</h2>
+    <p>路燈壞了、水溝堵塞、環境髒亂……都可以告訴我們，里辦公室會協助處理。</p>
+    <a class="btn orange" href="https://lin.ee/qENGtZK" target="_blank" rel="noopener">💚 加入里務回報 LINE 群組</a>
+  </section>
+
+</main>
+
+<footer>
+  <!-- 【修改】里辦公室名稱 -->
+  © 2026 龍潭區大平里辦公室　｜　本網站為里民服務用途<br>
+  最後更新：<span id="last-updated"></span>
+</footer>
+
+<!-- 順序很重要：先資料，再選單，最後顯示 -->
+<script src="data.js"></script>
+<script src="nav.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

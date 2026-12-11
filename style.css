@@ -1,0 +1,145 @@
+/* =====================================================
+   大平里 里民服務網：共用樣式
+   想改顏色，只要改最上面 :root 裡的色碼，所有頁面一起變
+   ===================================================== */
+
+:root {
+  --main: #2f7d5b;
+  --main-dark: #1f5a41;
+  --accent: #f4a259;
+  --bg: #fbf8f1;
+  --card: #ffffff;
+  --text: #333;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- 頁首 ---------- */
+header {
+  background: linear-gradient(135deg, var(--main), #5fb18a);
+  color: #fff;
+  text-align: center;
+  padding: 36px 16px 28px;
+}
+header h1 { margin: 0 0 6px; font-size: 2rem; letter-spacing: 2px; }
+header p { margin: 0; font-size: 1.05rem; opacity: .95; }
+
+/* ---------- 分層選單 ---------- */
+.topnav {
+  position: sticky; top: 0; z-index: 20;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+}
+.topnav-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 6px;
+  padding: 8px;
+}
+.topnav-tabs button {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--main-dark);
+  background: #eaf5ef;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 10px 6px;
+  cursor: pointer;
+}
+.topnav-tabs button.active { background: var(--main); color: #fff; }
+.topnav-panel {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 10px 10px 14px;
+  background: #f4faf7;
+  border-top: 1px solid #dcebe3;
+}
+.topnav-panel a {
+  text-decoration: none;
+  color: var(--main-dark);
+  background: #fff;
+  border: 2px solid var(--main);
+  padding: 8px 16px;
+  border-radius: 22px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* ---------- 內容區塊 ---------- */
+main { max-width: 860px; margin: 0 auto; padding: 16px; }
+
+section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin: 18px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  scroll-margin-top: 110px; /* 點選單跳轉時，標題不會被固定的選單擋住 */
+}
+
+h2 {
+  margin: 0 0 12px;
+  color: var(--main-dark);
+  font-size: 1.45rem;
+  border-left: 6px solid var(--accent);
+  padding-left: 10px;
+}
+
+/* 公告 */
+.notice { border-bottom: 1px dashed #ddd; padding: 10px 0; }
+.notice:last-child { border-bottom: none; }
+.date { color: #888; font-size: .9rem; }
+.tag {
+  display: inline-block; background: var(--accent); color: #fff;
+  font-size: .8rem; padding: 1px 8px; border-radius: 10px; margin-right: 6px;
+}
+
+/* 表格 */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #eaf5ef; color: var(--main-dark); }
+
+/* 里長 */
+.chief { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.avatar {
+  width: 110px; height: 110px; border-radius: 50%;
+  background: #d9eee3; display: flex; align-items: center; justify-content: center;
+  font-size: 3.2rem; flex-shrink: 0;
+}
+
+/* 按鈕 */
+.btn {
+  display: inline-block; text-decoration: none; color: #fff;
+  background: var(--main); padding: 10px 20px; border-radius: 28px;
+  font-weight: 700; margin: 4px 4px 4px 0;
+}
+.btn.orange { background: var(--accent); }
+
+/* 緊急電話 */
+.emergency { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.emergency a {
+  text-decoration: none; text-align: center; color: #fff;
+  background: #d9534f; border-radius: 14px; padding: 14px 8px;
+  font-weight: 700; font-size: 1.1rem;
+}
+.emergency a.green { background: var(--main); }
+.emergency a small { display: block; font-weight: 400; font-size: .85rem; opacity: .9; }
+
+/* 頁尾 */
+footer { text-align: center; color: #888; font-size: .9rem; padding: 24px 16px 40px; }
+
+@media (max-width: 480px) {
+  body { font-size: 18px; }
+  header h1 { font-size: 1.6rem; }
+}
